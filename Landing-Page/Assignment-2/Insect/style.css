@@ -1,10 +1,11 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html, body{
+html,
+body {
     height: 100%;
     width: 100%;
 }
@@ -12,53 +13,198 @@ html, body{
 main {
     width: 100%;
     height: 100vh;
+    position: relative;
     background: linear-gradient(to right, #fdfdfd 50%, #bf3c30 50%);
 }
 
-nav{
+nav {
+    height: 10%;
+    width: 100%;
     display: flex;
     align-items: center;
-    width: 100%;
-    padding: 20px 60px;
-    box-sizing: border-box;
+    justify-content: space-evenly;
 }
 
-/* nav h2{
-    font-size: 24px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-right: 40px;
-}
-
-nav ipt{
-   width: 35%;
+nav .nav-left {
+    width: 50%;
     display: flex;
     align-items: center;
-    background-color: #8f1f1f;
-    border-radius: 20px;
-    padding: 8px 16px;
-    margin-right: auto;
+    justify-content: space-around;
 }
 
-.ipt input {
-    border: none;
-    background: transparent;
-    outline: none;
-    width: 100%;
-    margin-left: 8px;
-    font-size: 14px;
+nav .nav-left h2 {
+    font-family: sans-serif;
+    font-weight: 700;
 }
 
-nav .link{
+nav .nav-right {
+    width: calc(100% - 50%);
     display: flex;
-    list-style: none;
-    gap: 30px;
-    margin: 0;
-    padding: 0;
+    justify-content: space-evenly;
+    font-family: sans-serif;
 }
 
-nav .link a{
+nav .nav-right a {
     text-decoration: none;
-    color: #df2727; /* White text for contrast over the red split background */
-    font-size: 15px;
-} */
+    color: #f0e2cb;
+}
+
+input {
+    padding: 7px;
+    border: none;
+    border-radius: 25px;
+    background-color: rgba(235, 234, 234, 0.767);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    padding: 15px 0 15px 20px;
+}
+
+input::placeholder {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+section {
+    height: calc(100% - 10%);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+}
+
+.left {
+    width: 50%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 24px;
+    padding-left: 24px;
+}
+
+.left h1 {
+    transform: rotate(-90deg);
+    text-orientation: mixed;
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    font-size: 3rem;
+}
+
+ul li {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+hr {
+    margin-bottom: 10px;
+}
+
+ul li::marker {
+    color: #bf3c30;
+}
+
+.right {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.right h1 {
+    font-size: 50px;
+    color: #f0e2cb;
+    font-weight: 400;
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo span{
+    color: #f0e2cb;
+}
+
+.Odetail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.Odetail p{
+    color: #f0e2cb;
+    gap: 10px;
+}
+
+.vertical-line {
+    width: 1px;
+    height: 110px;
+    background: #f0e2cb;
+}
+
+.price {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 23%;
+    font-size: 40px;
+    color: #f0e2cb;
+}
+
+.tg1,
+.tg2 {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 23%;
+}
+
+.tg1 {
+    display: flex;
+    gap: 10px;
+    color: #f0e2cb;
+}
+
+.tg2 {
+    display: flex;
+    gap: 10px;
+    color: #f0e2cb;
+}
+
+.tg2 i {
+    font-size: 18px;
+}
+
+.right button {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 23%;
+    padding: 15px 10px 15px 10px;
+    border-radius: 10px;
+    border: none;
+    background-color: #f0e2cb;
+    font-size: 18px;
+}
+
+button {}
+
+.beetle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.beetle img {
+    display: block;
+}

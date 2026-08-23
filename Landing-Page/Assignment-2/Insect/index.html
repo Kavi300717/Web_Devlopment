@@ -1,20 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Insect</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Playwrite+DE+LA+Guides&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <main>
         <nav>
-            <h2>INSECT</h2>
-            <div class="ipt">
-                <input type="text" placeholder="Search...">
+            <div class="nav-left">
+                <h2>INSECT</h2>
+                <div class="input-wrapper">
+                    <input type="text" placeholder="Search...">
+                </div>
             </div>
-            <div class="link">
+            <div class="nav-right">
                 <a href="#">Home</a>
                 <a href="#">Shop</a>
                 <a href="#">About</a>
@@ -23,46 +32,62 @@
             </div>
         </nav>
 
-        <div class="left">
-            <h1>Classification</h1>
-            <ul>
-                <li>Class: <br>Insecta</li>
-                <li>Order: <br>Coleopttera</li>
-                <li>Family: <br>Cerambycide</li>
-                <li>Sub-Family: <br>Cerambycinae</li>
-                <li>Tribe: <br>Callicromatini</li>
-                <li>Genus: <br>Pachyteria</li>
-            </ul>
+        <div class="beetle">
+            <img src="./beetle.png" alt="">
         </div>
+        <section>
 
-        <div class="right">
-            <h1>Pachyteria <br>equestris</h1>
-            <div class="detail">
-                <div class="logo">
-                    
-                    <span>32mm</span>
+            <div class="left">
+                <h1>Classification</h1>
+                <ul>
+                    <li><b>Class:</b><br>Insecta</li>
+                    <hr>
+                    <li><b>Order:</b><br>Coleopttera</li>
+                    <hr>
+                    <li><b>Family:</b><br>Cerambycide</li>
+                    <hr>
+                    <li><b>Sub-Family:</b> <br>Cerambycinae</li>
+                    <hr>
+                    <li><b>Tribe:</b><br>Callicromatini</li>
+                    <hr>
+                    <li><b>Genus:</b><br>Pachyteria</li>
+                </ul>
+            </div>
+
+            <div class="right">
+                <h1>Pachyteria <br>equestris</h1>
+                <div class="detail">
+
+                    <div class="logo">
+
+                        <span>32mm</span>
+                    </div>
+
+                    <div class="vertical-line"></div>
+
+                    <div class="Odetail">
+                        <p>Locality: <br> Malasiya</p>
+                        <p>Sex: <br> Male</p>
+                        <p>Size: <br> 32 mm / 12 mm</p>
+                    </div>
+
                 </div>
 
-                <div class="Odetail">
-                    <p>Locality: <br> Malasiya</p>
-                    <p>Sex: <br> Male</p>
-                    <p>Size: <br> 32 mm / 12 mm</p>
+                <div class="price">$ 5.99</div>
+
+                <div class="tg1">
+                    <i class="ri-toggle-line"></i>
+                    <p>View detailed antennae</p>
                 </div>
-            </div>
+                <div class="tg2">
+                    <i class="ri-toggle-line"></i>
+                    <p>View underside</p>
+                </div>
 
-            <div class="price">$ 5.99</div>
-
-            <div class="tg1">
-                <i class="ri-toggle-line"></i>
-                <p>View detailed antennae</p>
+                <button>Add to collection</button>
             </div>
-            <div class="tg2">
-                <i class="ri-toggle-line"></i>
-                <p>View underside</p>
-            </div>
-
-            <button>Add to collection</button>
-        </div>
+        </section>
     </main>
 </body>
+
 </html>
