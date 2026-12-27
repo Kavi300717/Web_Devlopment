@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Management</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <div class="logo">
+            <img src="" alt="" />
+          </div>
+          <h2>Rupee Room</h2>
+        </div>
+
+        <div class="headerActions">
+          <button type="button" onclick="exportTransactions()">
+            <i class="ri-upload-2-line"></i>
+            Export CSV
+          </button>
+          <button type="button" onclick="clearTransactions()">Clear transactions</button>
+        </div>
+      </header>
+
+      <div class="dashboard">
+        <div class="OHeading">
+          <div class="title">
+            <p>Personal Finance</p>
+            <h2>Expense Dashboard</h2>
+            <p>Track your spending and stay on top of your monthly budget.</p>
+          </div>
+          <div class="calendar">
+            <i class="ri-calendar-line"></i>
+            <span id="currentMonthLabel">December 2026</span>
+          </div>
+        </div>
+
+        <div class="Scard">
+          <div class="income">
+            <div class="label">
+              <p>Income</p>
+              <i class="ri-arrow-left-down-line"></i>
+            </div>
+            <p id="totalIncome">₹0</p>
+            <p>Total money in</p>
+          </div>
+
+          <div class="expenses">
+            <div class="label">
+              <p>Expenses</p>
+              <i class="ri-arrow-right-up-fill"></i>
+            </div>
+            <p id="totalExpense">₹0</p>
+            <p>Total money out</p>
+          </div>
+
+          <div class="balance">
+            <div class="label">
+              <p>Balance</p>
+              <i class="ri-wallet-line"></i>
+            </div>
+            <p id="balance">₹0</p>
+            <p>Income minus expenses</p>
+          </div>
+        </div>
+
+        <div class="MBudget">
+          <div class="Bcontrol">
+            <p>Monthly Budget</p>
+            <div class="Sbudget">
+              <input type="number" id="budget" min="0.01" step="0.01" placeholder="₹ 40,000" />
+              <button type="button" onclick="setBudget()">Set</button>
+            </div>
+          </div>
+
+          <div class="Bprogress">
+            <div class="calculation">
+              <p>₹0 of ₹0 spent</p>
+              <p>0% used</p>
+            </div>
+            <progress value="0" max="100" aria-label="Monthly budget: 0% used"></progress>
+            <p class="budgetText">₹0 left to spend</p>
+          </div>
+        </div>
+
+        <div class="AddT">
+            <div class="heading">
+                <h3>Add transaction</h3>
+                <p>Record an income or expense</p>
+            </div>
+
+            <div class="title">
+                <label for="title">Title</label>
+                <input id="title" type="text" maxlength="100" placeholder="e.g. Weekly groceries">
+            </div>
+
+            <div class="Amount">
+                <label for="amount">Amount</label>
+                <input id="amount" type="number" min="0.01" step="0.01" placeholder="₹0.00">
+            </div>
+
+            <div class="type">
+                <label for="type">Type</label>
+                <select id="type">
+                    <option value="Expense">Expenses</option>
+                    <option value="Income">Income</option>
+                </select>
+            </div>
+
+            <div class="category">
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="FOOD">Food</option>
+                    <option value="TRANSPORT">Transport</option>
+                    <option value="SHOPPING">Shopping</option>
+                    <option value="HOUSING">Housing</option>
+                    <option value="SALARY">Salary</option>
+                </select>
+            </div>
+
+            <div class="date">
+                <label for="date">Choose date</label>
+                <input type="date" id="date" name="date">
+            </div>
+
+            <button type="button" onclick="addTransaction()"><i class="ri-add-line"></i> Add Transaction</button>
+        </div>
+        <div class="insight">
+            <div class="transactionList">
+                    <div class="Ttools">
+                        <div class="tHead">
+                            <h3>Transactions</h3>
+                            <p id="transactionCount">0 transactions</p>
+                        </div>
+
+                        <div class="filter">
+                            <label>
+                                <span class="sr-only">Filter by type</span>
+                                <select aria-label="Filter by type" id="filterType">
+                                    <option value="all">All types</option>
+                                    <option value="expense">Expenses</option>
+                                    <option value="income">Income</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span class="sr-only">Filter by category</span>
+                                <select aria-label="Filter by category" id="filterCategory">
+                                    <option value="all">All categories</option>
+                                    <option value="food">Food</option>
+                                    <option value="transport">Transport</option>
+                                    <option value="shopping">Shopping</option>
+                                    <option value="housing">Housing</option>
+                                    <option value="salary">Salary</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span class="sr-only">Filter by month</span>
+                                <select aria-label="Filter by month" id="filterMonth">
+                                    <option value="all">All months</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span class="sr-only">Search transactions</span>
+                                <input type="search" id="searchTransactions" placeholder="Search transactions" />
+                            </label>
+                            <label>
+                                <span class="sr-only">Sort transactions</span>
+                                <select aria-label="Sort transactions" id="sortTransactions">
+                                    <option value="newest">Newest first</option>
+                                    <option value="oldest">Oldest first</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Transaction</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionBody">
+                           
+                        </tbody>
+                    </table>
+                    
+                </div>
+
+                <section class="categoryBreakdown">
+                    <div class="categoryHeading">
+                        <h3>Category breakdown</h3>
+                        <p>Share of selected month expenses</p>
+                    </div>
+                    <div class="categoryList">
+                        
+                    </div>
+                </section>
+            </div>
+        </div>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
